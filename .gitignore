@@ -1,0 +1,13 @@
+.venv/
+env/*
+.env/*
+.env
+*.env
+*.secret[s]
+.secret[s].*
+.secret[s]/*
+*.local.*
+
+!*example*.*
+!*.*example*
+
