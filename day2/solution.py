@@ -82,29 +82,35 @@ with open(inputs_file, "r") as f:
 
 # print(f"Instructions: {instructions}")
 
-movement = 0
-current_position = 0
 
-for d in instructions:
-    ## Find instruction index in the pattern
-    color_index = color_pattern.find(d)
-    # print(f"Color index: {color_index}")
+def find_total_movement(instructions: list[str]) -> int:
+    movement = 0
+    current_position = 0
 
-    ## Calculate forward distance to next color
-    next_position = color_pattern.index(d)
-    # print(f"Current position: {color_index}, Next position: {next_position}")
+    for d in instructions:
+        ## Find instruction index in the pattern
+        color_index = color_pattern.find(d)
+        # print(f"Color index: {color_index}")
 
-    ## Next color same as current, move 6 spaces to next color
-    if current_position == next_position:
-        movement = movement + 6
-        continue
+        ## Calculate forward distance to next color
+        next_position = color_pattern.index(d)
+        # print(f"Current position: {color_index}, Next position: {next_position}")
 
-    ## Determine distance between current position and the next index
-    distance = (next_position - current_position) % 6
+        ## Next color same as current, move 6 spaces to next color
+        if current_position == next_position:
+            movement = movement + 6
+            continue
 
-    ## Move
-    movement = movement + distance
-    current_position = next_position
-    # print(f"Moving {movement}")
+        ## Determine distance between current position and the next index
+        distance = (next_position - current_position) % 6
 
-print(f"Part 1 (total movement): {movement}")
+        ## Move
+        movement = movement + distance
+        current_position = next_position
+        # print(f"Moving {movement}")
+
+    return movement
+
+
+total_movement = find_total_movement(instructions)
+print(f"Part 1 (total movement): {total_movement}")
