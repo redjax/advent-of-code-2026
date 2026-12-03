@@ -81,6 +81,18 @@ with open(INPUTS_FILE, "r") as f:
 # print(f"Instructions: {instructions}")
 
 
+def calculate_distance(current_position: int, next_position: int) -> int:
+    if current_position == next_position:
+        return 6
+    else:
+        distance = (next_position - current_position) % 6
+        return distance
+
+
+def get_color_position(color_pattern: str, instruction: str) -> int:
+    return color_pattern.index(instruction)
+
+
 def find_total_movement(instructions: list[str]) -> int:
     movement = 0
     current_position = 0
