@@ -110,5 +110,39 @@ def find_total_movement(
     return movement
 
 
+def find_farthest_movement(color_pattern: str, instructions: list[str]):
+    movement = 0
+    current_position = 0
+
+    _instructions: list[str] = instructions.copy()
+
+    while _instructions:
+        best_distance = 0
+        best_instruction = None
+        best_position = None
+
+        for instruction in _instructions:
+            ## Get next position and distance from current position
+            next_position = get_color_position(color_pattern, instruction)
+            distance = calculate_distance(current_position, next_position)
+
+            ## Check if this is the greatest distance so far
+            if distance > best_distance:
+                best_distance = distance
+                best_instruction = instruction
+                best_position = next_position
+
+        current_position = best_position
+        movement += best_distance
+
+        ## Remove best instruction from list
+        _instructions.remove(best_instruction)
+
+    return movement
+
+
 total_movement = find_total_movement(INSTRUCTIONS)
 print(f"Part 1 (total movement): {total_movement}")
+
+farthest_movement = find_farthest_movement(COLOR_PATTERN, INSTRUCTIONS)
+print(f"Part 2 (farthest movement): {farthest_movement}")
