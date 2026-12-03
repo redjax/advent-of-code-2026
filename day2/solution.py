@@ -65,20 +65,20 @@ Problem:
 
 from pathlib import Path
 
-script_dir = Path(__file__).resolve().parent
-inputs_file = script_dir / "inputs.txt"
+SCRIPT_DIR = Path(__file__).resolve().parent
+INPUTS_FILE = SCRIPT_DIR / "inputs.txt"
 
-if not inputs_file.exists():
-    raise FileNotFoundError(f"Inputs file not found at path: {inputs_file}")
+if not INPUTS_FILE.exists():
+    raise FileNotFoundError(f"Inputs file not found at path: {INPUTS_FILE}")
 
 ## Robot moves through colors in this order
-color_pattern = "roygbv"
-instructions: list[str] = []
+COLOR_PATTERN = "roygbv"
+INSTRUCTIONS: list[str] = []
 
-with open(inputs_file, "r") as f:
+with open(INPUTS_FILE, "r") as f:
     _instructions = f.read().strip()
     for c in _instructions:
-        instructions.append(c)
+        INSTRUCTIONS.append(c)
 
 # print(f"Instructions: {instructions}")
 
@@ -89,11 +89,11 @@ def find_total_movement(instructions: list[str]) -> int:
 
     for d in instructions:
         ## Find instruction index in the pattern
-        color_index = color_pattern.find(d)
+        color_index = COLOR_PATTERN.find(d)
         # print(f"Color index: {color_index}")
 
         ## Calculate forward distance to next color
-        next_position = color_pattern.index(d)
+        next_position = COLOR_PATTERN.index(d)
         # print(f"Current position: {color_index}, Next position: {next_position}")
 
         ## Next color same as current, move 6 spaces to next color
@@ -112,5 +112,5 @@ def find_total_movement(instructions: list[str]) -> int:
     return movement
 
 
-total_movement = find_total_movement(instructions)
+total_movement = find_total_movement(INSTRUCTIONS)
 print(f"Part 1 (total movement): {total_movement}")
