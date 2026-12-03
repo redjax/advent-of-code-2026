@@ -76,9 +76,7 @@ COLOR_PATTERN = "roygbv"
 INSTRUCTIONS: list[str] = []
 
 with open(INPUTS_FILE, "r") as f:
-    _instructions = f.read().strip()
-    for c in _instructions:
-        INSTRUCTIONS.append(c)
+    INSTRUCTIONS = list(f.read().strip())
 
 # print(f"Instructions: {instructions}")
 
