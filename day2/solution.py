@@ -93,29 +93,17 @@ def get_color_position(color_pattern: str, instruction: str) -> int:
     return color_pattern.index(instruction)
 
 
-def find_total_movement(instructions: list[str]) -> int:
+def find_total_movement(
+    instructions: list[str], color_pattern: str = COLOR_PATTERN
+) -> int:
     movement = 0
     current_position = 0
 
-    for d in instructions:
-        ## Find instruction index in the pattern
-        color_index = COLOR_PATTERN.find(d)
-        # print(f"Color index: {color_index}")
+    for instruction in instructions:
+        next_position = get_color_position(color_pattern, instruction)
+        distance = calculate_distance(current_position, next_position)
 
-        ## Calculate forward distance to next color
-        next_position = COLOR_PATTERN.index(d)
-        # print(f"Current position: {color_index}, Next position: {next_position}")
-
-        ## Next color same as current, move 6 spaces to next color
-        if current_position == next_position:
-            movement = movement + 6
-            continue
-
-        ## Determine distance between current position and the next index
-        distance = (next_position - current_position) % 6
-
-        ## Move
-        movement = movement + distance
+        movement += distance
         current_position = next_position
         # print(f"Moving {movement}")
 
